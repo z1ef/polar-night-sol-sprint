@@ -3,7 +3,7 @@
 // Strategy in one paragraph: an equal-weight index of the universe gates risk (its 8-bar EMA
 // must sit above its 24-bar EMA, unless a symbol's own trend is very strong). Each symbol is
 // scored by its EMA(6)/EMA(18) trend plus half its 16-bar momentum, divided by its recent
-// volatility. The bot holds at most three symbols whose trend clears +100bp with positive
+// volatility. The bot holds at most three symbols whose trend clears +60bp with positive
 // momentum, entering at 60% of a 24%-of-equity target and topping up next bar if the signal
 // holds. Exits are a 6% trailing stop from the peak close since entry, a trend break below
 // -20bp, or a half-exit when a symbol falls out of the top ranks at a 12-bar rebalance.
@@ -41,7 +41,7 @@ const MOM_BARS = 16;
 const MAX_POSITIONS = 3;
 const REBALANCE_EVERY = 12;
 const TRAILING_STOP = 0.06;
-const ENTRY_TREND_BP = 100;
+const ENTRY_TREND_BP = 60;
 const EXIT_TREND_BP = -20;
 const STRONG_TREND_BP = 80;
 const RANK_BUFFER = 1;
