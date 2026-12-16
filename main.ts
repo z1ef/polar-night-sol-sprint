@@ -2,8 +2,8 @@
 //
 // Strategy in one paragraph: an equal-weight index of the universe gates risk (its 8-bar EMA
 // must sit above its 24-bar EMA, unless a symbol's own trend is very strong). Each symbol is
-// scored by its EMA(8)/EMA(24) trend plus half its 24-bar momentum, divided by its recent
-// volatility. The bot holds at most three symbols whose trend clears +50bp with positive
+// scored by its EMA(6)/EMA(18) trend plus half its 16-bar momentum, divided by its recent
+// volatility. The bot holds at most three symbols whose trend clears +100bp with positive
 // momentum, entering at 60% of a 24%-of-equity target and topping up next bar if the signal
 // holds. Exits are a 6% trailing stop from the peak close since entry, a trend break below
 // -20bp, or a half-exit when a symbol falls out of the top ranks at a 12-bar rebalance.
@@ -33,13 +33,15 @@ type Order =
   | { side: 'sell'; client_id: string; symbol: string; qty: U64; max_slippage_bps: number };
 
 // ---- strategy parameters ----
-const EMA_FAST = 8;
-const EMA_SLOW = 24;
-const MOM_BARS = 24;
+const EMA_FAST = 6;
+const EMA_SLOW = 18;
+const EW_EMA_FAST = 8;
+const EW_EMA_SLOW = 24;
+const MOM_BARS = 16;
 const MAX_POSITIONS = 3;
 const REBALANCE_EVERY = 12;
 const TRAILING_STOP = 0.06;
-const ENTRY_TREND_BP = 50;
+const ENTRY_TREND_BP = 100;
 const EXIT_TREND_BP = -20;
 const STRONG_TREND_BP = 80;
 const RANK_BUFFER = 1;
@@ -283,8 +285,8 @@ for await (const line of lines) {
       ew /= n;
       if (ewCount === 0) { ewFast = ew; ewSlow = ew; }
       else {
-        ewFast = alpha(EMA_FAST) * ew + (1 - alpha(EMA_FAST)) * ewFast;
-        ewSlow = alpha(EMA_SLOW) * ew + (1 - alpha(EMA_SLOW)) * ewSlow;
+        ewFast = alpha(EW_EMA_FAST) * ew + (1 - alpha(EW_EMA_FAST)) * ewFast;
+        ewSlow = alpha(EW_EMA_SLOW) * ew + (1 - alpha(EW_EMA_SLOW)) * ewSlow;
       }
       ewCount += 1;
     }
