@@ -58,7 +58,10 @@ class SymbolState {
   emaSlow = 0;
   firstClose = 0;
   peak = 0; // peak close since the position was opened (0 = flat)
-  constructor(readonly meta: HelloSymbol) {}
+  meta: HelloSymbol;
+  constructor(meta: HelloSymbol) {
+    this.meta = meta;
+  }
   price(bar: Bar): number {
     return Number(BigInt(bar.c)) / 10 ** this.meta.price_scale;
   }
